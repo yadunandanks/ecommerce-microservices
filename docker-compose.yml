@@ -1,0 +1,21 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+  productservice:
+    build:
+      context: ./ProductService.API
+    container_name: productservice
+    ports:
+      - "5011:8080"
+
+  orderservice:
+    build:
+      context: ./OrderService.API
+    container_name: orderservice
+    ports:
+      - "5077:8080"

@@ -24,7 +24,7 @@
   </ItemGroup>
 
   <ItemGroup>
-  <Protobuf Include="Services\product.proto"
+  <Protobuf Include="Services\Product.proto"
             GrpcServices="Server" />
 </ItemGroup>
 
