@@ -196,7 +196,5 @@ return ToDto(product);
     };
     }
 
-    internal class AppDbContext
-    {
-    }
+   
 }

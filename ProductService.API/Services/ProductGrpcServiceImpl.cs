@@ -33,12 +33,13 @@ if(product == null)
                     $"Product {request.Id} not found"));
         }
 
+
    return  new ProductResponse
    {
        Id= product.Id,
        Name= product.Name,
-       Stock= product.Stock
-
+       Stock= product.Stock,
+    Price = (double)product.Price
    };
 }
         

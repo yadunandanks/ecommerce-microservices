@@ -11,6 +11,7 @@ using Microsoft.EntityFrameworkCore;
 using static OrderService.API.Execeptions.AppExceptions;
 using OrderService.API.Models;
 using OrderService.API.Events;
+using OrderService.API.Services.Grpc;
 // using OrderService.API.DTOs;
 
 namespace OrderService.API.Services
@@ -22,13 +23,16 @@ namespace OrderService.API.Services
 private readonly ILogger <OrderService>  _logger;
 private readonly IMessagePublisher _publisher;
 
+private readonly IProductGrpcClient __productGrpcClient;
 
-public OrderService(OrderDbContext db, IDistributedCache cache, ILogger<OrderService> logger, IMessagePublisher messagePublisher)
+
+public OrderService(OrderDbContext db, IDistributedCache cache, ILogger<OrderService> logger, IMessagePublisher messagePublisher, IProductGrpcClient productGrpcClient)
     {
         _db=db;
         _cache=cache;
         _logger=logger;
         _publisher=messagePublisher;
+        __productGrpcClient=productGrpcClient;
     }
 
      public async Task<OrderDto> GetByIdAsync (int Id)
@@ -80,7 +84,14 @@ return dto;
 
          public async Task<OrderDto> CreateAsync(CreateOrderRequest request,CancellationToken ct=default)
         {
-            if(await _db.Orders.AnyAsync((x)=>x.Id==request.ProductId)) throw new ConflictException($" {request.ProductId} is already exists");
+            // if(await _db.Orders.AnyAsync((x)=>x.Id==request.ProductId)) throw new ConflictException($" {request.ProductId} is already exists");
+
+            var product = await __productGrpcClient.GetProductByIdAsync(request.ProductId);
+            if(product.Stock  < request.Quantity)
+            {
+                 throw new ConflictException(
+        "Insufficient stock");
+            }
             
 var order = new Order
 {

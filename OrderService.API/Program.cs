@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using OrderService.API.Data;
 using OrderService.API.Services;
+using OrderService.API.Services.Grpc;
 // using OrderService.API.Services;
 
 
@@ -20,6 +21,8 @@ builder.Services.AddDbContext<OrderDbContext>(options =>
 builder.Services.AddScoped<
     IOrderService,
     OrderService.API.Services.OrderService>();
+    builder.Services.AddScoped<
+    IProductGrpcClient, ProductGrpcClient>();
     builder.Services.AddSingleton<IMessagePublisher, RabbitMqPublisher>();
 builder.Services.AddControllers();
 builder.Services.AddDistributedMemoryCache();
