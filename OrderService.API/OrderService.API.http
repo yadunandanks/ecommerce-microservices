@@ -18,3 +18,11 @@ Content-Type: application/json
   "productId": 103,
   "quantity": 2
 }
+
+POST http://localhost:5077/api/order
+Content-Type: application/json
+
+{
+  "productId": 2,
+  "quantity": 3
+}
