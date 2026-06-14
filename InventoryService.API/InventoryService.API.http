@@ -1,0 +1,24 @@
+@InventoryService.API_HostAddress = http://localhost:5275
+
+
+###
+
+
+@base=http://localhost:5275
+
+###
+GET {{base}}/api/products
+Accept: application/json
+
+###
+GET {{base}}/api/order/1
+Accept: application/json
+
+### Create Order
+POST {{base}}/api/order
+Content-Type: application/json
+
+{
+  "productId": 105,
+  "quantity": 5
+}
